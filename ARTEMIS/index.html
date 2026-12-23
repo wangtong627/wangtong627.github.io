@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARTEMIS · Agent-guided Reliability-aware Temporal Mask Evolution for Imperfectly Supervised Video Polyp Segmentation</title>
+  <meta name="description" content="ARTEMIS learns dense video polyp masks from points, scribbles, or sparse dense labels through agent-guided temporal mask evolution.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="#top">ARTEMIS</a>
+      <nav class="nav" aria-label="Page sections">
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+      </nav>
+      <a class="home" href="https://wangtong627.github.io/">Tong Wang</a>
+    </aside>
+
+    <main id="top" class="wrap">
+      <section class="hero">
+        <div class="kicker">Preprint 2026 · arXiv:2606.20161</div>
+        <h1>ARTEMIS</h1>
+        <p class="subtitle">Agent-guided Reliability-aware Temporal Mask Evolution for Imperfectly Supervised Video Polyp Segmentation</p>
+        <div class="authors">
+          <a href="https://wangtong627.github.io/">Tong Wang<sup>1,2</sup></a>
+          <span>Siwen Wang<sup>2</sup></span>
+          <span>Yaolei Qi<sup>1</sup></span>
+          <a href="https://github.com/jasongief">Jinxing Zhou<sup>2</sup></a>
+          <span>Yuting He<sup>3</sup></span>
+          <a href="https://cs.seu.edu.cn/gyyang/main.htm">Guanyu Yang<sup>1</sup></a>
+          <a href="https://ytongxie.github.io/">Yutong Xie<sup>2</sup></a>
+        </div>
+        <p class="affil"><span><sup>1</sup>Southeast University</span> <span><sup>2</sup>Mohamed bin Zayed University of Artificial Intelligence</span> <span><sup>3</sup>Case Western Reserve University</span></p>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/abs/2606.20161" target="_blank" rel="noopener">Paper</a>
+          <a class="btn" href="assets/docs/ARTEMIS.pdf" target="_blank" rel="noopener">PDF</a>
+          <a class="btn" href="assets/docs/ARTEMIS-zh.pdf" target="_blank" rel="noopener">中文版</a>
+          <a class="btn" href="https://github.com/wangtong627/ARTEMIS" target="_blank" rel="noopener">Code</a>
+          <a class="btn" href="https://mbzuaiac-my.sharepoint.com/:f:/g/personal/tong_wang_mbzuai_ac_ae/IgBJwNJAn3wfRJiyBlIkQASzARZZUPRDehg9YxbOzsqRiWM?e=JQhaYw" target="_blank" rel="noopener">Resources</a>
+          <a class="btn" href="#citation">BibTeX</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>85.2%</strong><span>scribble Dice<br>SUN-SEG Easy-Seen</span></div>
+          <div class="stat"><strong>81.2%</strong><span>point Dice<br>SUN-SEG Easy-Seen</span></div>
+          <div class="stat"><strong>86.5%</strong><span>Dice with only 1/8 densely labeled frames</span></div>
+          <div class="stat"><strong>2 stages</strong><span>complete-then-learn for weak and semi-supervision</span></div>
+        </div>
+      </section>
+
+      <section id="overview">
+        <div class="kicker">Overview</div>
+        <h2>Complete imperfect labels, then learn from them</h2>
+        <p class="tldr"><b>TL;DR.</b> ARTEMIS unifies weakly supervised and semi-supervised video polyp segmentation. It selects reliable temporal anchors, evolves masks bidirectionally with SAM2, and trains with reliability-aware robust supervision.</p>
+        <p class="lead">Dense colonoscopy annotation is expensive. Points, scribbles, and sparsely labeled frames are cheaper, but SAM2 pseudo masks can leak into mucosa, ignore temporal continuity, and treat noisy labels as equally reliable.</p>
+        <div class="split-fig">
+          <a class="zoom" href="assets/figures/challenges.png"><img src="assets/figures/challenges.png" alt="VPS challenges"></a>
+          <div class="split-copy">
+            <h3>Why weak labels fail</h3>
+            <p>Colonoscopy frames mix low contrast, motion blur, rapid scale change, and partial occlusion. Points, scribbles, and SAM2 pseudo masks inherit these errors unless reliability is modeled over time.</p>
+          </div>
+        </div>
+        <div class="split-fig">
+          <a class="zoom" href="assets/figures/figure_introduction_2.png"><img src="assets/figures/figure_introduction_2.png" alt="ARTEMIS paradigm"></a>
+          <div class="split-copy">
+            <h3>Complete, then learn</h3>
+            <p>Prior pipelines hard-filter pseudo labels before training. ARTEMIS instead evolves masks from reliable anchors and then learns with reliability-aware supervision, in both weak and semi-supervised settings.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="method">
+        <div class="kicker">Method</div>
+        <h2>Agent-guided anchors, then reliability-aware learning</h2>
+        <figure class="fig">
+          <a class="zoom" href="assets/figures/figure_method_stage_1.png"><img src="assets/figures/figure_method_stage_1.png" alt="ARTEMIS stage 1"></a>
+          <figcaption>Stage 1: a debate-and-judge agent selects reliable anchors, then SAM2 propagates them forward and backward.</figcaption>
+        </figure>
+        <figure class="fig">
+          <a class="zoom" href="assets/figures/figure_method_stage_2.png"><img src="assets/figures/figure_method_stage_2.png" alt="ARTEMIS stage 2"></a>
+          <figcaption>Stage 2: reliability-guided reference selection, prototype transport, and robust loss down-weight residual noise.</figcaption>
+        </figure>
+        <div class="grid3">
+          <article class="card"><h3>Anchor selection</h3><p>A vision-language debate-and-judge agent scores whether a coarse mask is reliable enough to become a temporal anchor.</p></article>
+          <article class="card"><h3>Bidirectional evolution</h3><p>Reliable anchors are propagated through the video so unlabeled or weak frames inherit temporally consistent masks.</p></article>
+          <article class="card"><h3>Robust learning</h3><p>Reference identity is transported across frames, and noisy supervision is down-weighted rather than discarded.</p></article>
+        </div>
+      </section>
+
+      <section id="results">
+        <div class="kicker">Results</div>
+        <h2>State-of-the-art results under scribble, point, and limited labels</h2>
+        <div class="tbl">
+          <table>
+            <thead>
+              <tr><th>Supervision</th><th>Split</th><th>Sα</th><th>Dice</th><th>IoU</th><th>MAE</th></tr>
+            </thead>
+            <tbody>
+              <tr class="ours"><td>Scribble</td><td>Easy-Seen</td><td>89.7</td><td>85.2</td><td>78.3</td><td>3.4</td></tr>
+              <tr class="ours"><td>Scribble</td><td>Hard-Unseen</td><td>79.6</td><td>68.7</td><td>60.9</td><td>4.8</td></tr>
+              <tr class="ours"><td>Point</td><td>Easy-Seen</td><td>86.3</td><td>81.2</td><td>73.2</td><td>6.8</td></tr>
+              <tr class="ours"><td>1/8 labeled</td><td>Easy-Seen</td><td>90.7</td><td>86.5</td><td>79.9</td><td>2.7</td></tr>
+              <tr class="ours"><td>1/16 labeled</td><td>Easy-Seen</td><td>89.9</td><td>85.5</td><td>78.9</td><td>3.4</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">SUN-SEG results of ARTEMIS. Full comparisons with competing methods are in the paper.</p>
+        <figure class="fig">
+          <a class="zoom" href="assets/figures/figure_qualitative_compairson_scribble.png"><img src="assets/figures/figure_qualitative_compairson_scribble.png" alt="Scribble qualitative comparison"></a>
+          <figcaption>Qualitative comparison under scribble supervision.</figcaption>
+        </figure>
+        <figure class="fig">
+          <a class="zoom" href="assets/figures/figure_qualitative_compairson_semi.png"><img src="assets/figures/figure_qualitative_compairson_semi.png" alt="Semi-supervised qualitative comparison"></a>
+          <figcaption>Qualitative comparison under the 1/8 labeled setting.</figcaption>
+        </figure>
+      </section>
+
+      <section id="citation">
+        <div class="kicker">Citation</div>
+        <h2>BibTeX</h2>
+        <div class="codebox">
+          <button class="copy" type="button">Copy</button>
+          <pre>@article{wang2026artemis,
+  title={ARTEMIS: Agent-guided Reliability-aware Temporal Mask Evolution for Imperfectly Supervised Video Polyp Segmentation},
+  author={Wang, Tong and Wang, Siwen and Qi, Yaolei and Zhou, Jinxing and He, Yuting and Yang, Guanyu and Xie, Yutong},
+  journal={arXiv preprint arXiv:2606.20161},
+  year={2026}
+}</pre>
+        </div>
+        <div class="logos">
+          <img src="assets/seu_logo.png" alt="Southeast University">
+          <img src="assets/mbzuai_logo.png" alt="MBZUAI">
+        </div>
+      </section>
+
+      <footer>
+        <span>ARTEMIS · Southeast University · MBZUAI · Case Western Reserve University</span>
+        <a href="https://wangtong627.github.io/">Tong Wang</a>
+      </footer>
+    </main>
+  </div>
+  <div id="lb"><img alt=""></div>
+  <script src="app.js"></script>
+</body>
+</html>

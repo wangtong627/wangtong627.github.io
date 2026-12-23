@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAMP · FOV-Aware Polyp Image Synthesis via Lesion-Guided Adaptive Mucosal Context Propagation</title>
+  <meta name="description" content="LAMP synthesizes compatible mucosal context for polyp image augmentation from a lesion foreground, its mask, and a field-of-view mask.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#top">LAMP</a>
+      <nav class="nav" aria-label="Page sections">
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="kicker">Preprint 2026 · arXiv:2609.19966</div>
+        <h1>LAMP</h1>
+        <p class="subtitle">Beyond the Foreground: FOV-Aware Polyp Image Synthesis via Lesion-Guided Adaptive Mucosal Context Propagation</p>
+        <div class="authors">
+          <a href="https://wangtong627.github.io/">Tong Wang<sup>1,2</sup></a>
+          <span>Yuting He<sup>3</sup></span>
+          <span>Bin Ren<sup>2</sup></span>
+          <a href="https://ytongxie.github.io/">Yutong Xie<sup>2</sup></a>
+          <a href="https://cs.seu.edu.cn/gyyang/main.htm">Guanyu Yang<sup>1</sup></a>
+        </div>
+        <p class="affil"><span><sup>1</sup>Southeast University</span> <span><sup>2</sup>Mohamed bin Zayed University of Artificial Intelligence</span> <span><sup>3</sup>Case Western Reserve University</span></p>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/abs/2609.19966" target="_blank" rel="noopener">Paper</a>
+          <a class="btn" href="assets/docs/LAMP.pdf" target="_blank" rel="noopener">PDF</a>
+          <a class="btn" href="assets/docs/LAMP-zh.pdf" target="_blank" rel="noopener">中文版</a>
+          <a class="btn" href="assets/docs/LAMP-slides.pdf" target="_blank" rel="noopener">Slides</a>
+          <a class="btn" href="https://github.com/wangtong627/LAMP" target="_blank" rel="noopener">Code</a>
+          <a class="btn" href="https://mbzuaiac-my.sharepoint.com/:f:/g/personal/tong_wang_mbzuai_ac_ae/IgBcda8dv7UYRKUlKDb7yj5LARrVQRX3HUiQeq0zXSZJV40" target="_blank" rel="noopener">Checkpoints</a>
+          <a class="btn" href="#citation">BibTeX</a>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <a class="zoom" href="assets/figures/motivation.png"><img src="assets/figures/motivation.png" alt="LAMP motivation"></a>
+        <figcaption>Black-region contamination and mucosal texture inconsistency, compared with LAMP.</figcaption>
+      </figure>
+    </section>
+    <div class="stats">
+      <div class="stat"><strong>61.02</strong><span>overall FID on the 798-image generation benchmark</span></div>
+      <div class="stat"><strong>0.018</strong><span>overall KID, lower than CamoDreamer’s 0.025</span></div>
+      <div class="stat"><strong>0.397</strong><span>Coverage, +9.6 points over CamoDreamer</span></div>
+      <div class="stat"><strong>+1.32</strong><span>average Dice gain after adding 1,000 synthetic pairs</span></div>
+    </div>
+
+    <section id="overview">
+      <div class="kicker">Overview</div>
+      <h2>Generate mucosa that belongs with the lesion</h2>
+      <p class="tldr"><b>TL;DR.</b> Given a lesion foreground, its mask, and a field-of-view mask, LAMP synthesizes compatible surrounding mucosa while keeping the supplied lesion intact.</p>
+      <p class="lead">Foreground-guided synthesis is useful for colonoscopy augmentation, but treating every non-lesion pixel as background causes two failures: camera-exterior black regions leak into generated tissue, and local reasoning produces inconsistent folds, vessels, and illumination.</p>
+      <div class="grid2">
+        <article class="card"><h3>Black-region leakage</h3><p>Camera-exterior pixels are not mucosa. A field-of-view mask keeps synthesis inside legal tissue.</p></article>
+        <article class="card"><h3>Texture inconsistency</h3><p>Local inpainting cannot keep folds, vessels, and lighting compatible with the supplied lesion.</p></article>
+      </div>
+    </section>
+
+    <section id="method">
+      <div class="kicker">Method</div>
+      <h2>Lesion conditions, FOV-constrained propagation, adaptive fusion</h2>
+      <p class="lead">LAMP separates lesion, valid mucosa, and camera exterior. Lesion-to-mucosa attention extracts appearance conditions, Vision-RWKV propagates them over legal tissue, and an adaptive gate writes the result into the diffusion U-Net.</p>
+      <figure class="fig">
+        <a class="zoom" href="assets/figures/framework.png"><img src="assets/figures/framework.png" alt="LAMP framework"></a>
+        <figcaption>FOV-aware valid-mucosa modeling, lesion-condition extraction, FOV-constrained propagation, and adaptive residual fusion.</figcaption>
+      </figure>
+      <div class="grid2">
+        <article class="card"><h3>FOV-aware modeling</h3><p>A field-of-view mask keeps generation inside valid mucosa and away from the camera exterior.</p></article>
+        <article class="card"><h3>Lesion-guided context</h3><p>Mucosal queries attend to lesion keys and values, then four-direction Vision-RWKV scans spread the conditions.</p></article>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="kicker">Results</div>
+      <h2>Better synthesis and stronger downstream segmentation</h2>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr><th>Method</th><th>Input</th><th>FID ↓</th><th>KID ↓</th><th>Coverage ↑</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>RePaint-L</td><td>F</td><td>102.05</td><td>0.058</td><td>0.169</td></tr>
+            <tr><td>LAKE-RED</td><td>F</td><td>93.72</td><td>0.044</td><td>0.232</td></tr>
+            <tr><td>CamoDreamer</td><td>F</td><td>74.35</td><td>0.025</td><td>0.301</td></tr>
+            <tr class="ours"><td>LAMP</td><td>F + FOV</td><td>61.02</td><td>0.018</td><td>0.397</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Overall results on 798 images. F denotes the supplied foreground. Full per-dataset numbers are in the paper.</p>
+      <figure class="fig">
+        <a class="zoom" href="assets/figures/qualitative.png"><img src="assets/figures/qualitative.png" alt="LAMP qualitative comparison"></a>
+        <figcaption>Qualitative comparison with eight synthesis baselines for small, medium, and large lesions.</figcaption>
+      </figure>
+      <div class="split-fig">
+        <a class="zoom" href="assets/figures/diverse_foregrounds.png"><img src="assets/figures/diverse_foregrounds.png" alt="Diverse LAMP foregrounds"></a>
+        <div class="split-copy">
+          <h3>Diverse foregrounds</h3>
+          <p>Externally deformed lesion foregrounds with LAMP-generated mucosa. For each of the two cases, the original is shown next to four shape variants, with the surrounding tissue synthesized around each supplied foreground.</p>
+        </div>
+      </div>
+      <div class="split-fig">
+        <a class="zoom" href="assets/figures/prediction.png"><img src="assets/figures/prediction.png" alt="Downstream segmentation with LAMP augmentation"></a>
+        <div class="split-copy">
+          <h3>Downstream segmentation</h3>
+          <p>Adding 1,000 LAMP pairs improves polyp segmentation. Compatible mucosa gives the segmenter a cleaner training signal than foreground-only synthesis.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="citation">
+      <div class="kicker">Citation</div>
+      <h2>BibTeX</h2>
+      <div class="codebox">
+        <button class="copy" type="button">Copy</button>
+        <pre>@article{wang2026lamp,
+  title={Beyond the Foreground: {FOV}-Aware Polyp Image Synthesis via Lesion-Guided Adaptive Mucosal Context Propagation},
+  author={Wang, Tong and He, Yuting and Ren, Bin and Xie, Yutong and Yang, Guanyu},
+  journal={arXiv preprint arXiv:2609.19966},
+  year={2026},
+  doi={10.48550/arXiv.2609.19966},
+  url={https://arxiv.org/abs/2609.19966}
+}</pre>
+      </div>
+      <div class="logos">
+        <img src="assets/seu_logo.png" alt="Southeast University">
+        <img src="assets/mbzuai_logo.png" alt="MBZUAI">
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>LAMP · Southeast University · MBZUAI · Case Western Reserve University</span>
+      <a href="https://wangtong627.github.io/">Tong Wang</a>
+    </div>
+  </footer>
+  <div id="lb"><img alt=""></div>
+  <script src="app.js"></script>
+</body>
+</html>

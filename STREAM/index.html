@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STREAM · Reliable Recursive Memory for Causal Multi-scale Video Polyp Segmentation</title>
+  <meta name="description" content="STREAM is a streaming video polyp segmentation framework with recursive slot memory and reliability-aware slot writing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#top">STREAM</a>
+      <nav class="nav" aria-label="Page sections">
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="kicker">Preprint 2026 · arXiv:2611.30568</div>
+        <h1>STREAM</h1>
+        <p class="subtitle">Reliable Recursive Memory for Causal Multi-scale Video Polyp Segmentation</p>
+        <div class="authors">
+          <a href="https://wangtong627.github.io/">Tong Wang<sup>1,2</sup></a>
+          <span>Wenbo Peng<sup>1</sup></span>
+          <span>Yaolei Qi<sup>1</sup></span>
+          <span>Yuting He<sup>3</sup></span>
+          <a href="https://ytongxie.github.io/">Yutong Xie<sup>2</sup></a>
+          <a href="https://cs.seu.edu.cn/gyyang/main.htm">Guanyu Yang<sup>1</sup></a>
+        </div>
+        <p class="affil"><span><sup>1</sup>Southeast University</span> <span><sup>2</sup>Mohamed bin Zayed University of Artificial Intelligence</span> <span><sup>3</sup>Case Western Reserve University</span></p>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/abs/2611.30568" target="_blank" rel="noopener">Paper</a>
+          <a class="btn" href="assets/docs/STREAM.pdf" target="_blank" rel="noopener">PDF</a>
+          <a class="btn" href="assets/docs/STREAM-zh.pdf" target="_blank" rel="noopener">中文版</a>
+          <a class="btn" href="assets/docs/STREAM-slides.pdf" target="_blank" rel="noopener">Slides</a>
+          <a class="btn" href="https://github.com/wangtong627/STREAM" target="_blank" rel="noopener">Code</a>
+          <a class="btn" href="#citation">BibTeX</a>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <a class="zoom" href="assets/figures/graphical_abstract.png"><img src="assets/figures/graphical_abstract.png" alt="STREAM graphical abstract"></a>
+      </figure>
+    </section>
+    <div class="stats">
+      <div class="stat"><strong>85.7%</strong><span>Dice on SUN-SEG Hard-Unseen, +4.4 over CMSA-Net</span></div>
+      <div class="stat"><strong>0.32 MB</strong><span>constant recursive memory, independent of video length</span></div>
+      <div class="stat"><strong>48 FPS</strong><span>causal frame-by-frame inference with PVTv2-B2</span></div>
+      <div class="stat"><strong>84.3%</strong><span>Dice on cross-dataset CVC-ClinicDB with Res2Net-50</span></div>
+    </div>
+
+    <section id="overview">
+      <div class="kicker">Overview</div>
+      <h2>Keep long history without storing whole frames</h2>
+      <p class="tldr"><b>TL;DR.</b> STREAM turns causal multi-scale aggregation into an online stream. Recursive slots keep long-range context at a fixed cost, and pixel-level reliability decides what is written into memory.</p>
+      <p class="lead">Video polyp segmentation must follow polyps that resemble mucosa and change scale quickly, while blur, highlights, and occlusion often corrupt only part of a frame. Existing methods keep history as whole frames, so coverage is tied to memory cost and a partly degraded frame can leak bad content into later predictions.</p>
+      <div class="fig-row">
+        <a class="zoom" style="--ar:1.154" href="assets/figures/challenges.png"><img src="assets/figures/challenges.png" alt="VPS challenges"></a>
+        <a class="zoom" style="--ar:1.304" href="assets/figures/paradigm.png"><img src="assets/figures/paradigm.png" alt="History paradigms"></a>
+      </div>
+      <p class="pair-cap">(a) Low contrast, fast scale change, motion blur, and partial specular highlights. (b) Frame windows, reference frames, and memory banks versus STREAM’s fixed recursive slots.</p>
+    </section>
+
+    <section id="method">
+      <div class="kicker">Method</div>
+      <h2>Streaming CMA, recursive slots, and reliable writes</h2>
+      <p class="lead">Each frame is encoded once. Current features read a previous-frame cache and a memory readout, then STREAM updates a fixed set of slots only where the current observation is reliable.</p>
+      <figure class="fig">
+        <a class="zoom" href="assets/figures/framework.png"><img src="assets/figures/framework.png" alt="STREAM framework"></a>
+        <figcaption>Streaming CMA on top, with Recursive Slot Memory and Reliability-Aware Slot Writing below.</figcaption>
+      </figure>
+      <div class="grid3">
+        <article class="card"><h3>Streaming CMA</h3><p>Fuses the current frame with cached history and memory readout, without waiting for future frames.</p></article>
+        <article class="card"><h3>Recursive Slot Memory</h3><p>Summarizes multi-scale features and soft foreground/background cues into 32 GRU-updated slots.</p></article>
+        <article class="card"><h3>Reliability-Aware Writing</h3><p>A pixel-level quality map controls which locations enter a slot and how much each slot is updated.</p></article>
+      </div>
+      <div class="split-fig">
+        <a class="zoom" href="assets/figures/rasw.png"><img src="assets/figures/rasw.png" alt="RASW diagram"></a>
+        <div class="split-copy">
+          <h3>Reliability-aware slot writing</h3>
+          <p>Local observation error supervises a pixel-level quality map. Two-point write control then decides which locations enter a slot and how strongly the slot is updated.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="kicker">Results</div>
+      <h2>Stronger unseen generalization at constant memory</h2>
+      <p class="lead">On SUN-SEG, STREAM improves CMSA-Net Dice from 80.3% to 85.0% on Easy-Unseen and from 81.3% to 85.7% on Hard-Unseen with PVTv2-B2.</p>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr><th>Method</th><th>Backbone</th><th>Easy-Unseen Dice</th><th>Hard-Unseen Dice</th><th>State</th><th>FPS</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>SALI</td><td>PVTv2-B2</td><td>59.2</td><td>57.9</td><td>7.46 MB</td><td>10</td></tr>
+            <tr><td>STDDNet</td><td>PVTv2-B2</td><td>80.1</td><td>80.2</td><td>7.09 MB</td><td>36</td></tr>
+            <tr><td>CMSA-Net</td><td>PVTv2-B2</td><td>80.3</td><td>81.3</td><td>7.09 MB</td><td>38</td></tr>
+            <tr class="ours"><td>STREAM</td><td>PVTv2-B2</td><td>85.0</td><td>85.7</td><td>0.32 MB</td><td>48</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Dice values are percentages. Full SUN-SEG, CVC-ClinicDB, and efficiency tables are in the paper and repository.</p>
+      <figure class="fig">
+        <a class="zoom" href="assets/figures/qualitative.png"><img src="assets/figures/qualitative.png" alt="STREAM qualitative comparison"></a>
+        <figcaption>Qualitative comparison on SUN-SEG-Hard-Unseen under blur, highlights, and scale changes.</figcaption>
+      </figure>
+      <div class="split-fig">
+        <a class="zoom" href="assets/figures/abl_vis.png"><img src="assets/figures/abl_vis.png" alt="STREAM visual ablation"></a>
+        <div class="split-copy">
+          <h3>What each module contributes</h3>
+          <p>Recursive slot memory restores missed polyps from long-range history. Reliability-aware writing then suppresses false positives that would otherwise leak in from degraded frames.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="citation">
+      <div class="kicker">Citation</div>
+      <h2>BibTeX</h2>
+      <div class="codebox">
+        <button class="copy" type="button">Copy</button>
+        <pre>@article{wang2026stream,
+  title={Reliable Recursive Memory for Causal Multi-scale Video Polyp Segmentation},
+  author={Wang, Tong and Peng, Wenbo and Qi, Yaolei and He, Yuting and Xie, Yutong and Yang, Guanyu},
+  journal={arXiv preprint arXiv:2611.30568},
+  year={2026},
+  url={https://arxiv.org/abs/2611.30568}
+}</pre>
+      </div>
+      <div class="logos">
+        <img src="assets/seu_logo.png" alt="Southeast University">
+        <img src="assets/mbzuai_logo.png" alt="MBZUAI">
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>STREAM · Southeast University · MBZUAI · Case Western Reserve University</span>
+      <a href="https://wangtong627.github.io/">Tong Wang</a>
+    </div>
+  </footer>
+  <div id="lb"><img alt=""></div>
+  <script src="app.js"></script>
+</body>
+</html>
