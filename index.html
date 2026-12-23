@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-locale="en" data-accent="ruby">
+<html lang="en" data-theme="dark" data-locale="en" data-accent="ruby">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,12 +10,12 @@
     <link rel="shortcut icon" href="./files/xx.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <script>
         (function () {
             var root = document.documentElement;
-            var theme = 'light';
+            var theme = 'dark';
             var locale = 'en';
             var accent = 'ruby';
             try {
@@ -23,7 +23,7 @@
                 locale = localStorage.getItem('tong-locale') || locale;
                 accent = localStorage.getItem('tong-accent') || accent;
             } catch (error) {}
-            if (theme !== 'light' && theme !== 'dark') theme = 'light';
+            if (theme !== 'light' && theme !== 'dark') theme = 'dark';
             if (locale !== 'en' && locale !== 'zh') locale = 'en';
             if (['ruby', 'blue', 'gold'].indexOf(accent) === -1) accent = 'ruby';
             root.classList.add('js');
@@ -35,15 +35,18 @@
     </script>
     <style>
         :root {
-            --bg: #f7f9fc;
-            --bg-soft: #eef3f8;
+            --bg: #e4ebf6;
+            --bg-soft: #f6eef4;
+            --bg-grad-start: #d7e3f4;
+            --bg-grad-mid: #efe4f3;
+            --bg-grad-end: #f7efe6;
             --panel: #ffffff;
-            --panel-elevated: rgba(255, 255, 255, 0.76);
-            --text: #111827;
-            --heading: #111827;
-            --muted: #475467;
-            --muted-strong: #344054;
-            --border: rgba(15, 23, 42, 0.11);
+            --panel-elevated: #ffffff;
+            --text: #1a1a1a;
+            --heading: #111111;
+            --muted: #5c6370;
+            --muted-strong: #2f3540;
+            --border: rgba(17, 17, 17, 0.10);
             --shadow: 0 24px 70px rgba(15, 23, 42, 0.10);
             --shadow-soft: 0 14px 34px rgba(15, 23, 42, 0.08);
             --accent: #9b2d20;
@@ -73,15 +76,18 @@
         }
 
         :root[data-theme="dark"] {
-            --bg: #0b1120;
-            --bg-soft: #111827;
-            --panel: #111827;
-            --panel-elevated: rgba(17, 24, 39, 0.70);
-            --text: #f3f4f6;
-            --heading: #f9fafb;
-            --muted: #cbd5e1;
-            --muted-strong: #e2e8f0;
-            --border: rgba(148, 163, 184, 0.22);
+            --bg: #150a1f;
+            --bg-soft: #351a41;
+            --bg-grad-start: #150a1f;
+            --bg-grad-mid: #251330;
+            --bg-grad-end: #351a41;
+            --panel: #141414;
+            --panel-elevated: #161616;
+            --text: #ececec;
+            --heading: #f5f5f5;
+            --muted: #a3a3a3;
+            --muted-strong: #d4d4d4;
+            --border: rgba(255, 255, 255, 0.10);
             --shadow: 0 24px 80px rgba(0, 0, 0, 0.40);
             --shadow-soft: 0 14px 34px rgba(0, 0, 0, 0.32);
             --accent: #f0a89d;
@@ -91,8 +97,8 @@
         }
 
         :root[data-theme="dark"] .card {
-            border-color: rgba(148, 163, 184, 0.26);
-            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            border: 0;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.40);
         }
 
         :root[data-theme="dark"][data-accent="blue"] {
@@ -121,11 +127,12 @@
             min-height: 100vh;
             margin: 0;
             color: var(--text);
-            background: linear-gradient(180deg, var(--bg), var(--bg-soft));
+            background: linear-gradient(to right, var(--bg-grad-start, #d7e3f4) 0%, var(--bg-grad-mid, #efe4f3) 52%, var(--bg-grad-end, #f7efe6) 100%);
             background-attachment: fixed;
-            font-family: Inter, "Noto Sans SC", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+            font-family: Roboto, "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
             font-size: 15px;
-            line-height: 1.55;
+            font-weight: 400;
+            line-height: 1.5;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -157,6 +164,8 @@
 
         :root[data-locale="zh"] body {
             letter-spacing: 0.005em;
+            line-break: strict;
+            word-break: normal;
         }
 
         a {
@@ -179,7 +188,7 @@
 
         .body-copy a,
         .simple-list a {
-            font-weight: 800;
+            font-weight: 500;
         }
 
         .body-copy a:hover,
@@ -225,8 +234,8 @@
             z-index: 100;
             border-bottom: 1px solid var(--border);
             background: color-mix(in srgb, var(--panel) 68%, transparent);
-            backdrop-filter: blur(24px) saturate(1.25);
-            -webkit-backdrop-filter: blur(24px) saturate(1.25);
+            backdrop-filter: blur(12px) saturate(1.02);
+            -webkit-backdrop-filter: blur(12px) saturate(1.02);
             box-shadow: 0 1px 0 rgba(255, 255, 255, 0.16);
         }
 
@@ -245,8 +254,8 @@
             align-items: baseline;
             gap: 0.35rem;
             color: var(--heading);
-            font-weight: 800;
-            letter-spacing: -0.04em;
+            font-weight: 600;
+            letter-spacing: -0.03em;
             white-space: nowrap;
         }
 
@@ -275,8 +284,8 @@
             border-radius: 999px;
             padding: 0.46rem 0.72rem;
             color: var(--muted-strong);
-            font-size: 0.88rem;
-            font-weight: 700;
+            font-size: 0.95rem;
+            font-weight: 500;
             white-space: nowrap;
         }
 
@@ -308,8 +317,8 @@
             min-height: 36px;
             color: var(--muted-strong);
             font: inherit;
-            font-size: 0.8rem;
-            font-weight: 800;
+            font-size: 0.86rem;
+            font-weight: 500;
             cursor: pointer;
         }
 
@@ -359,12 +368,12 @@
         }
 
         .card {
-            border: 1px solid var(--border);
+            border: 0;
             border-radius: var(--radius-lg);
-            background: var(--panel-elevated);
-            box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-            backdrop-filter: blur(24px) saturate(1.18);
-            -webkit-backdrop-filter: blur(24px) saturate(1.18);
+            background: var(--panel);
+            box-shadow: var(--shadow-soft);
+            backdrop-filter: blur(10px) saturate(1.02);
+            -webkit-backdrop-filter: blur(10px) saturate(1.02);
         }
 
         .profile-card {
@@ -409,8 +418,8 @@
         .profile-name {
             margin: 0;
             color: var(--heading);
-            font-size: clamp(1.72rem, 3vw, 2.05rem);
-            font-weight: 800;
+            font-size: clamp(1.85rem, 3vw, 2.2rem);
+            font-weight: 500;
             line-height: 1.05;
             letter-spacing: -0.045em;
         }
@@ -418,15 +427,15 @@
         .profile-cn-name {
             margin-top: 0.35rem;
             color: var(--accent);
-            font-size: 1.12rem;
-            font-weight: 800;
+            font-size: 1.05rem;
+            font-weight: 500;
         }
 
         .profile-title {
             margin: 0.85rem 0 0;
             color: var(--heading);
             font-size: 1rem;
-            font-weight: 800;
+            font-weight: 500;
         }
 
         .profile-affiliation {
@@ -438,6 +447,7 @@
 
         .profile-card .profile-affiliation {
             font-size: 0.86rem;
+            line-height: 1.55;
         }
 
         .email-line {
@@ -502,7 +512,7 @@
             background: var(--panel);
             box-shadow: var(--shadow-soft);
             font-size: 0.76rem;
-            font-weight: 800;
+            font-weight: 500;
             line-height: 1.2;
             opacity: 0;
             pointer-events: none;
@@ -536,8 +546,8 @@
         .side-card h2 {
             margin: 0 0 0.75rem;
             color: var(--heading);
-            font-size: 0.98rem;
-            font-weight: 800;
+            font-size: 1.02rem;
+            font-weight: 500;
         }
 
         .side-card .section-header h2 {
@@ -595,8 +605,8 @@
             gap: 0.62rem;
             margin: 0;
             color: var(--heading);
-            font-size: clamp(1.22rem, 2.1vw, 1.48rem);
-            font-weight: 800;
+            font-size: clamp(1.35rem, 2.1vw, 1.6rem);
+            font-weight: 500;
             letter-spacing: -0.025em;
         }
 
@@ -610,13 +620,13 @@
             padding: 0.28rem 0.62rem;
             color: var(--accent);
             background: var(--accent-soft);
-            font-size: 0.76rem;
-            font-weight: 800;
+            font-size: 0.78rem;
+            font-weight: 500;
         }
 
         .body-copy {
-            color: var(--muted-strong);
-            text-align: justify;
+            color: var(--text);
+            text-align: left;
         }
 
         .body-copy p {
@@ -713,9 +723,9 @@
 
         .news-date {
             display: inline-block;
-            color: var(--heading);
-            font-size: 0.82rem;
-            font-weight: 800;
+            color: var(--muted);
+            font-size: 0.92rem;
+            font-weight: 500;
             white-space: nowrap;
         }
 
@@ -741,7 +751,7 @@
             align-items: center;
             justify-content: center;
             min-height: 82px;
-            border: 1px solid rgba(15, 23, 42, 0.08);
+            border: 0;
             border-radius: 16px;
             padding: 0.6rem 0.9rem;
             background: var(--logo-bg);
@@ -769,7 +779,7 @@
 
         .experience-content .role {
             color: var(--muted-strong);
-            font-weight: 800;
+            font-weight: 500;
         }
 
         .pub-group {
@@ -791,8 +801,8 @@
             gap: 0.52rem;
             margin: 0.8rem 0 0.48rem;
             color: var(--heading);
-            font-size: 0.96rem;
-            font-weight: 800;
+            font-size: 1.02rem;
+            font-weight: 600;
         }
 
         .pub-heading::before {
@@ -837,21 +847,26 @@
         .publication-title {
             margin: 0;
             color: var(--heading);
-            font-size: 0.88rem;
-            font-weight: 800;
-            line-height: 1.25;
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.4;
         }
 
         .publication-authors,
         .publication-info {
-            margin: 0.24rem 0 0;
+            margin: 0.28rem 0 0;
             color: var(--muted);
-            font-size: 0.84rem;
-            line-height: 1.36;
+            font-size: 0.95rem;
+            line-height: 1.45;
+        }
+
+        .publication-info {
+            font-style: italic;
         }
 
         .me {
             color: var(--accent);
+            font-weight: 700;
         }
 
         .publication-actions {
@@ -869,8 +884,8 @@
             min-height: 30px;
             border-radius: 999px;
             padding: 0 0.62rem;
-            font-size: 0.78rem;
-            font-weight: 800;
+            font-size: 0.84rem;
+            font-weight: 500;
         }
 
         .venue-badge {
@@ -1125,33 +1140,36 @@
         /* Liquid-glass design system: optically layered, readable, and theme-aware. */
         :root {
             color-scheme: light;
-            --bg: #dce9f3;
-            --bg-soft: #cbddea;
-            --panel: rgba(237, 247, 253, 0.88);
-            --panel-elevated: rgba(224, 239, 249, 0.68);
-            --text: #0b2037;
-            --heading: #06172a;
-            --muted: #3d5872;
-            --muted-strong: #213e59;
-            --border: rgba(60, 110, 155, 0.34);
-            --shadow: 0 28px 80px rgba(25, 60, 93, 0.24);
-            --shadow-soft: 0 18px 46px rgba(25, 60, 93, 0.19);
+            --bg: #e4ebf6;
+            --bg-soft: #f6eef4;
+            --bg-grad-start: #d7e3f4;
+            --bg-grad-mid: #efe4f3;
+            --bg-grad-end: #f7efe6;
+            --panel: #ffffff;
+            --panel-elevated: #ffffff;
+            --text: #1a1a1a;
+            --heading: #111111;
+            --muted: #5c6370;
+            --muted-strong: #2f3540;
+            --border: rgba(17, 17, 17, 0.10);
+            --shadow: 0 18px 42px rgba(17, 17, 17, 0.08);
+            --shadow-soft: 0 10px 24px rgba(17, 17, 17, 0.06);
             --accent: #bf493b;
             --accent-hover: #a5362a;
             --accent-soft: rgba(191, 73, 59, 0.11);
             --accent-glow: rgba(229, 105, 88, 0.24);
             --gold: #d5a45d;
             --logo-bg: #ffffff;
-            --glass-fill: rgba(220, 237, 248, 0.70);
-            --glass-fill-strong: rgba(237, 247, 253, 0.84);
-            --glass-row: rgba(225, 239, 249, 0.42);
-            --glass-edge-high: rgba(255, 255, 255, 0.72);
-            --glass-edge-mid: rgba(85, 158, 214, 0.48);
-            --glass-edge-low: rgba(49, 90, 130, 0.30);
-            --glass-specular: rgba(255, 255, 255, 0.40);
-            --glass-shadow: rgba(20, 55, 87, 0.28);
-            --ambient-blue: rgba(51, 137, 200, 0.20);
-            --grid-line: rgba(42, 89, 132, 0.09);
+            --glass-fill: #ffffff;
+            --glass-fill-strong: #ffffff;
+            --glass-row: #fafafa;
+            --glass-edge-high: rgba(255, 255, 255, 0.92);
+            --glass-edge-mid: rgba(17, 17, 17, 0.08);
+            --glass-edge-low: rgba(17, 17, 17, 0.04);
+            --glass-specular: rgba(255, 255, 255, 0.70);
+            --glass-shadow: rgba(17, 17, 17, 0.08);
+            --ambient-blue: rgba(17, 17, 17, 0.03);
+            --grid-line: rgba(17, 17, 17, 0.035);
             --radius-lg: 26px;
             --radius-md: 18px;
             --radius-sm: 12px;
@@ -1174,31 +1192,34 @@
 
         :root[data-theme="dark"] {
             color-scheme: dark;
-            --bg: #00050c;
-            --bg-soft: #010c19;
-            --panel: rgba(3, 16, 30, 0.92);
-            --panel-elevated: rgba(3, 17, 32, 0.72);
-            --text: #e0eaf4;
-            --heading: #f4f8fc;
-            --muted: #a8bbcf;
-            --muted-strong: #cfdae6;
-            --border: rgba(94, 157, 207, 0.23);
+            --bg: #150a1f;
+            --bg-soft: #351a41;
+            --bg-grad-start: #150a1f;
+            --bg-grad-mid: #251330;
+            --bg-grad-end: #351a41;
+            --panel: #141414;
+            --panel-elevated: #161616;
+            --text: #ececec;
+            --heading: #f5f5f5;
+            --muted: #a3a3a3;
+            --muted-strong: #d4d4d4;
+            --border: rgba(255, 255, 255, 0.10);
             --shadow: 0 30px 90px rgba(0, 2, 8, 0.64);
             --shadow-soft: 0 20px 54px rgba(0, 2, 8, 0.50);
             --accent: #ff8d79;
             --accent-hover: #ffb1a2;
             --accent-soft: rgba(255, 141, 121, 0.12);
             --accent-glow: rgba(255, 123, 101, 0.22);
-            --glass-fill: rgba(2, 15, 29, 0.80);
-            --glass-fill-strong: rgba(3, 18, 34, 0.88);
-            --glass-row: rgba(5, 22, 40, 0.36);
-            --glass-edge-high: rgba(184, 224, 248, 0.48);
-            --glass-edge-mid: rgba(62, 145, 210, 0.62);
-            --glass-edge-low: rgba(25, 75, 120, 0.30);
-            --glass-specular: rgba(185, 224, 248, 0.25);
-            --glass-shadow: rgba(0, 1, 6, 0.72);
-            --ambient-blue: rgba(18, 98, 165, 0.15);
-            --grid-line: rgba(109, 167, 210, 0.038);
+            --glass-fill: #141414;
+            --glass-fill-strong: #171717;
+            --glass-row: #121212;
+            --glass-edge-high: rgba(255, 255, 255, 0.10);
+            --glass-edge-mid: rgba(255, 255, 255, 0.08);
+            --glass-edge-low: rgba(255, 255, 255, 0.04);
+            --glass-specular: rgba(255, 255, 255, 0.06);
+            --glass-shadow: rgba(0, 0, 0, 0.55);
+            --ambient-blue: rgba(255, 255, 255, 0.03);
+            --grid-line: rgba(255, 255, 255, 0.03);
         }
 
         :root[data-theme="dark"][data-accent="blue"] {
@@ -1217,33 +1238,13 @@
 
         body {
             overflow-x: hidden;
-            background:
-                linear-gradient(126deg, color-mix(in srgb, var(--accent) 8%, transparent) 0%, transparent 26%),
-                linear-gradient(318deg, var(--ambient-blue) 0%, transparent 43%),
-                linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+            background: linear-gradient(to right, var(--bg-grad-start) 0%, var(--bg-grad-mid) 52%, var(--bg-grad-end) 100%);
             background-attachment: fixed;
         }
 
-        body::before {
-            z-index: 0;
-            background-image:
-                linear-gradient(var(--grid-line) 1px, transparent 1px),
-                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-            background-size: 58px 58px;
-            mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.72) 48%, transparent 92%);
-            opacity: 0.72;
-        }
-
+        body::before,
         body::after {
-            inset: -12%;
-            z-index: 0;
-            background:
-                linear-gradient(116deg, transparent 13%, rgba(99, 188, 248, 0.11) 19%, transparent 28% 56%, color-mix(in srgb, var(--accent) 9%, transparent) 62%, transparent 70%),
-                radial-gradient(ellipse at 78% 9%, var(--ambient-blue), transparent 43%),
-                radial-gradient(ellipse at 8% 64%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 38%);
-            filter: blur(22px) saturate(1.1);
-            opacity: 0.9;
-            animation: liquid-atmosphere 18s ease-in-out infinite alternate;
+            display: none;
         }
 
         @keyframes liquid-atmosphere {
@@ -1255,18 +1256,19 @@
             top: 10px;
             width: min(1380px, calc(100% - 24px));
             margin: 10px auto 0;
-            border: 1px solid transparent;
+            border: 1px solid color-mix(in srgb, #ffffff 42%, transparent);
             border-radius: 20px;
-            background:
-                linear-gradient(135deg, var(--glass-fill-strong), color-mix(in srgb, var(--glass-fill) 86%, transparent)) padding-box,
-                linear-gradient(135deg, var(--glass-edge-high), var(--glass-edge-mid) 22%, transparent 48%, var(--glass-edge-low) 74%, var(--glass-edge-high)) border-box;
-            box-shadow:
-                0 18px 48px var(--glass-shadow),
-                inset 0 1px 0 var(--glass-specular),
-                inset 0 -1px 0 color-mix(in srgb, var(--glass-edge-mid) 40%, transparent);
-            backdrop-filter: blur(28px) saturate(1.42) contrast(1.04);
-            -webkit-backdrop-filter: blur(28px) saturate(1.42) contrast(1.04);
+            background: color-mix(in srgb, var(--panel) 58%, transparent);
+            box-shadow: 0 10px 30px rgba(17, 17, 17, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(18px) saturate(1.45);
+            -webkit-backdrop-filter: blur(18px) saturate(1.45);
             isolation: isolate;
+        }
+
+        :root[data-theme="dark"] .top-nav {
+            border-color: rgba(255, 255, 255, 0.16);
+            background: rgba(18, 12, 26, 0.48);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.14);
         }
 
         .top-nav::before {
@@ -1293,8 +1295,8 @@
             flex: none;
             border-right: 1px solid var(--border);
             padding-right: 1rem;
-            font-weight: 800;
-            letter-spacing: -0.035em;
+            font-weight: 600;
+            letter-spacing: -0.03em;
         }
 
         .nav-links {
@@ -1351,8 +1353,8 @@
                 0 9px 22px color-mix(in srgb, var(--glass-shadow) 56%, transparent),
                 inset 0 1px 0 color-mix(in srgb, var(--glass-edge-high) 78%, transparent),
                 inset 0 -1px 0 color-mix(in srgb, var(--glass-edge-mid) 22%, transparent);
-            backdrop-filter: blur(18px) saturate(1.3);
-            -webkit-backdrop-filter: blur(18px) saturate(1.3);
+            backdrop-filter: blur(10px) saturate(1.02);
+            -webkit-backdrop-filter: blur(10px) saturate(1.02);
         }
 
         .segmented button,
@@ -1412,43 +1414,19 @@
             position: relative;
             overflow: hidden;
             isolation: isolate;
-            border: 1px solid transparent;
-            background:
-                linear-gradient(135deg, var(--glass-fill-strong), var(--glass-fill)) padding-box,
-                linear-gradient(135deg, var(--glass-edge-high), var(--glass-edge-mid) 20%, transparent 44%, var(--glass-edge-low) 70%, var(--glass-edge-high)) border-box;
-            box-shadow:
-                0 24px 62px color-mix(in srgb, var(--glass-shadow) 88%, transparent),
-                inset 0 1px 0 var(--glass-specular),
-                inset 0 -1px 0 color-mix(in srgb, var(--glass-edge-mid) 34%, transparent),
-                inset 1px 0 0 color-mix(in srgb, var(--glass-edge-high) 24%, transparent);
-            backdrop-filter: blur(26px) saturate(1.38) contrast(1.04);
-            -webkit-backdrop-filter: blur(26px) saturate(1.38) contrast(1.04);
+            border: 0;
+            background: var(--panel);
+            box-shadow: 0 12px 32px color-mix(in srgb, var(--glass-shadow) 70%, transparent);
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
         }
 
         .card::before {
-            position: absolute;
-            inset: -1px;
-            z-index: 0;
-            border-radius: inherit;
-            content: "";
-            pointer-events: none;
-            background:
-                radial-gradient(420px circle at var(--glass-x) var(--glass-y), var(--glass-specular), transparent 42%),
-                linear-gradient(118deg, transparent 8%, color-mix(in srgb, var(--glass-edge-mid) 14%, transparent) 22%, transparent 36% 73%, color-mix(in srgb, var(--accent) 8%, transparent) 88%, transparent);
-            opacity: 0.32;
+            display: none;
         }
 
         .card::after {
-            position: absolute;
-            inset: 1px;
-            z-index: 0;
-            border-radius: calc(var(--radius-lg) - 2px);
-            content: "";
-            pointer-events: none;
-            box-shadow:
-                inset 0 0 0 1px color-mix(in srgb, var(--glass-edge-high) 16%, transparent),
-                inset 18px 0 36px color-mix(in srgb, var(--glass-edge-mid) 5%, transparent),
-                inset -16px 0 32px color-mix(in srgb, var(--accent) 4%, transparent);
+            display: none;
         }
 
         .card > * {
@@ -1543,7 +1521,8 @@
         }
 
         .section-title {
-            font-size: clamp(1.28rem, 2.1vw, 1.56rem);
+            font-size: clamp(1.35rem, 2.1vw, 1.6rem);
+            font-weight: 500;
         }
 
         .section-title i {
@@ -1561,12 +1540,14 @@
             text-align: left;
         }
 
-        .collab-card {
-            border-left: 1px solid transparent;
+        .card.collab-card {
+            border: 1px solid color-mix(in srgb, var(--accent) 58%, var(--border));
             padding: 1.05rem 1.2rem;
-            background:
-                linear-gradient(135deg, color-mix(in srgb, var(--glass-fill-strong) 82%, var(--accent-soft)), var(--glass-fill)) padding-box,
-                linear-gradient(135deg, color-mix(in srgb, var(--accent) 68%, var(--glass-edge-high)), var(--glass-edge-mid), transparent 62%, var(--glass-edge-high)) border-box;
+            background: var(--panel);
+        }
+
+        :root[data-theme="dark"] .card.collab-card {
+            border: 1px solid color-mix(in srgb, var(--accent) 62%, var(--border));
         }
 
         .collab-icon {
@@ -1628,8 +1609,8 @@
         }
 
         .logo-frame {
-            border-color: rgba(98, 139, 177, 0.20);
-            box-shadow: 0 12px 28px rgba(0, 12, 28, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+            border: 0;
+            box-shadow: none;
         }
 
         .pub-group + .pub-group {
@@ -1639,10 +1620,10 @@
         .publication-list {
             gap: 0;
             overflow: hidden;
-            border: 1px solid color-mix(in srgb, var(--glass-edge-mid) 27%, var(--border));
+            border: 0;
             border-radius: 18px;
-            background: var(--glass-row);
-            box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass-edge-high) 34%, transparent);
+            background: var(--panel);
+            box-shadow: none;
         }
 
         .publication-card {
@@ -1778,14 +1759,13 @@
                 width: auto;
                 max-height: min(64vh, 430px);
                 overflow: auto;
-                border: 1px solid color-mix(in srgb, var(--glass-edge-mid) 44%, var(--border));
+                border: 0;
                 border-radius: 18px;
                 padding: 0.7rem;
-                background:
-                    linear-gradient(145deg, color-mix(in srgb, var(--panel) 88%, transparent), color-mix(in srgb, var(--glass-fill-strong) 82%, var(--panel))) padding-box;
-                box-shadow: 0 24px 62px var(--glass-shadow), inset 0 1px 0 var(--glass-edge-high);
-                backdrop-filter: blur(28px) saturate(1.35);
-                -webkit-backdrop-filter: blur(28px) saturate(1.35);
+                background: color-mix(in srgb, var(--panel) 97%, transparent);
+                box-shadow: 0 16px 36px rgba(17, 17, 17, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+                backdrop-filter: blur(18px) saturate(1.4);
+                -webkit-backdrop-filter: blur(18px) saturate(1.4);
                 opacity: 0;
                 visibility: hidden;
                 pointer-events: none;
@@ -1904,12 +1884,13 @@
             }
 
             .card {
-                backdrop-filter: blur(20px) saturate(1.3);
-                -webkit-backdrop-filter: blur(20px) saturate(1.3);
+                background: var(--panel);
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
             }
 
             .card::before {
-                opacity: 0.38;
+                display: none;
             }
 
             .section-card,
@@ -1954,9 +1935,241 @@
             }
         }
 
+        @media (max-width: 900px) {
+            .profile-card {
+                display: grid;
+                grid-template-columns: 148px minmax(0, 1fr);
+                align-items: center;
+                gap: 1rem;
+                text-align: left;
+            }
+
+            .profile-card .avatar-wrap {
+                width: 148px;
+                height: 148px;
+                margin: 0;
+            }
+
+            .profile-card .social-links,
+            .profile-card .email-line {
+                justify-content: flex-start;
+            }
+
+            .publication-actions {
+                gap: 0.38rem;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .profile-card {
+                display: block;
+                text-align: center;
+            }
+
+            .profile-card .avatar-wrap {
+                width: min(176px, 58vw);
+                height: min(176px, 58vw);
+                margin: 0.2rem auto 1rem;
+            }
+
+            .profile-card .social-links,
+            .profile-card .email-line {
+                justify-content: center;
+            }
+
+            .collab-card {
+                flex-direction: column;
+                gap: 0.7rem;
+            }
+
+            .email-line {
+                font-size: 0.7rem;
+                padding-inline: 0.55rem;
+            }
+
+            .publication-title {
+                font-size: 0.96rem;
+            }
+
+            .publication-authors,
+            .publication-info {
+                font-size: 0.9rem;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             body::after {
                 animation: none;
+            }
+        }
+
+        /* Roboto type scale: 15px body, 20px headings, 700 for titles. */
+        body,
+        .brand,
+        .brand span:first-child,
+        .nav-link,
+        .segmented button,
+        .control-button,
+        .profile-cn-name,
+        .profile-title,
+        .profile-affiliation,
+        .profile-card .profile-affiliation,
+        .side-card h2,
+        .chip,
+        .section-tag,
+        .body-copy,
+        .body-copy p,
+        .section-card > p,
+        .collab-card p,
+        .collab-card em,
+        .research-list li,
+        .news-list li,
+        .news-date,
+        .experience-content h3,
+        .experience-content p,
+        .pub-heading,
+        .publication-title,
+        .publication-authors,
+        .publication-info,
+        .venue-badge,
+        .link-button,
+        .simple-list li,
+        .service-box h3,
+        .footer {
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .profile-name,
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: 0;
+        }
+
+        .brand,
+        .brand span:first-child,
+        .profile-title,
+        .profile-cn-name,
+        .side-card h2,
+        .experience-content h3,
+        .pub-heading,
+        .publication-title,
+        .service-box h3 {
+            font-weight: 700;
+        }
+
+        .nav-link,
+        .segmented button,
+        .control-button,
+        .chip,
+        .section-tag,
+        .venue-badge,
+        .link-button,
+        .news-date {
+            font-weight: 400;
+        }
+
+        .nav-link.active {
+            font-weight: 700;
+        }
+
+        .news-date,
+        .publication-info {
+            font-style: italic;
+        }
+
+        .email-line {
+            font-size: 13px;
+            line-height: 1.3;
+        }
+
+        @media (min-width: 901px) {
+            .page-grid {
+                grid-template-columns: minmax(330px, 368px) minmax(0, 1fr);
+            }
+
+            .profile-card {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+
+        @media (max-width: 720px) {
+            body,
+            .nav-link,
+            .section-title,
+            .publication-title,
+            .publication-authors,
+            .publication-info {
+                font-size: 15px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 620px) {
+            body,
+            .brand,
+            .email-line,
+            .publication-title,
+            .publication-authors,
+            .publication-info {
+                font-size: 15px;
+            }
+
+            .email-line {
+                font-size: 12px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+        }
+
+        .keep {
+            white-space: nowrap;
+        }
+
+        .body-copy p,
+        .collab-card p,
+        .research-list li,
+        .news-list li,
+        .experience-content h3,
+        .experience-content p,
+        .publication-title,
+        .publication-authors,
+        .publication-info,
+        .simple-list li,
+        .profile-affiliation {
+            text-wrap: pretty;
+            hyphens: none;
+        }
+
+        .chip-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.5rem;
+        }
+
+        .chip {
+            justify-content: center;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .chip-list .chip:last-child {
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 620px) {
+            .publication-actions {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, max-content));
+                justify-content: start;
             }
         }
     </style>
@@ -2029,23 +2242,15 @@
                 <section class="card side-card reveal">
                     <h2><span class="lang-en">Research Interests</span><span class="lang-zh">研究方向</span></h2>
                     <div class="chip-list">
-                        <span class="chip">Multimodal Models</span>
-                        <span class="chip">Agentic AI</span>
-                        <span class="chip">LLM Reasoning</span>
-                        <span class="chip">Generative AI</span>
-                        <span class="chip">Diffusion Models</span>
-                        <span class="chip">World Models</span>
-                        <span class="chip">Video Generation</span>
-                        <span class="chip">Medical Image Analysis</span>
+                        <span class="chip"><span class="lang-en">Multimodal Models</span><span class="lang-zh">多模态模型</span></span>
+                        <span class="chip"><span class="lang-en">Agentic AI</span><span class="lang-zh">智能体 AI</span></span>
+                        <span class="chip"><span class="lang-en">LLM Reasoning</span><span class="lang-zh">大模型推理</span></span>
+                        <span class="chip"><span class="lang-en">Generative AI</span><span class="lang-zh">生成式 AI</span></span>
+                        <span class="chip"><span class="lang-en">Diffusion Models</span><span class="lang-zh">扩散模型</span></span>
+                        <span class="chip"><span class="lang-en">World Models</span><span class="lang-zh">世界模型</span></span>
+                        <span class="chip"><span class="lang-en">Video Generation</span><span class="lang-zh">视频生成</span></span>
+                        <span class="chip"><span class="lang-en">Medical Image Analysis</span><span class="lang-zh">医学图像分析</span></span>
                     </div>
-                </section>
-
-                <section class="card side-card reveal">
-                    <div class="section-header">
-                        <h2>Tony'Log</h2>
-                        <a class="link-button" href="https://wangtong627.github.io/TonyLog/"><span class="lang-en">Read</span><span class="lang-zh">阅读</span></a>
-                    </div>
-                    <p class="profile-affiliation"><span class="lang-en">Paper reading notes and research blog.</span><span class="lang-zh">论文阅读笔记与研究博客。</span></p>
                 </section>
 
             </aside>
@@ -2058,22 +2263,22 @@
                     </div>
                     <div class="body-copy">
                         <p class="lang-en">I am currently a Ph.D. student at the Key Laboratory of New Generation Artificial Intelligence Technology and Its Interdisciplinary Applications of Ministry of Education, Southeast University.</p>
-                        <p class="lang-en">I was also a visiting Ph.D. student at Mohamed bin Zayed University of Artificial Intelligence (MBZUAI).</p>
+                        <p class="lang-en">I was also a visiting Ph.D. student at Mohamed bin Zayed University of Artificial Intelligence <span class="keep">(MBZUAI)</span>.</p>
                         <p class="lang-zh">我目前是东南大学教育部新一代人工智能技术及其交叉应用重点实验室的博士研究生。</p>
                         <p class="lang-zh">同时，我曾是阿联酋人工智能大学（MBZUAI）的访问博士生。</p>
                     </div>
                     <p><strong><span class="lang-en">Research Interests:</span><span class="lang-zh">研究兴趣：</span></strong></p>
                     <ul class="research-list">
-                        <li><strong><span class="lang-en">Multimodal Models:</span><span class="lang-zh">多模态模型：</span></strong> <span class="lang-en">Vision-Language Models, Agentic AI, LLM Reasoning</span><span class="lang-zh">视觉语言模型，智能体 AI，大语言模型推理</span></li>
-                        <li><strong><span class="lang-en">Generative AI:</span><span class="lang-zh">生成式 AI：</span></strong> <span class="lang-en">Autoregressive Models, Diffusion Models, Efficient Generative Models, World Models, Video Generation</span><span class="lang-zh">自回归模型，扩散模型，高效生成模型，世界模型，视频生成</span></li>
-                        <li><strong><span class="lang-en">Medical Image Analysis:</span><span class="lang-zh">医学图像分析：</span></strong> <span class="lang-en">Image Segmentation, Medical Video Analysis, Medical Image Representation Learning</span><span class="lang-zh">图像分割，医学视频分析，医学图像表征学习</span></li>
+                        <li><strong><span class="lang-en">Multimodal Models:</span><span class="lang-zh">多模态模型：</span></strong> <span class="lang-en">Vision-Language Models, Agentic AI, LLM Reasoning</span><span class="lang-zh">视觉语言模型，智能体 AI，<span class="keep">大语言模型推理</span></span></li>
+                        <li><strong><span class="lang-en">Generative AI:</span><span class="lang-zh">生成式 AI：</span></strong> <span class="lang-en">Autoregressive Models, Diffusion Models, Efficient Generative Models, World Models, Video Generation</span><span class="lang-zh">自回归模型，扩散模型，<span class="keep">高效生成模型</span>，世界模型，视频生成</span></li>
+                        <li><strong><span class="lang-en">Medical Image Analysis:</span><span class="lang-zh">医学图像分析：</span></strong> <span class="lang-en"><span class="keep">Image Segmentation</span>, <span class="keep">Medical Video Analysis</span>, <span class="keep">Medical Image Representation Learning</span></span><span class="lang-zh">图像分割，医学视频分析，<span class="keep">医学图像表征学习</span></span></li>
                     </ul>
                 </section>
 
                 <section class="card collab-card reveal" aria-label="Collaboration note">
                     <span class="collab-icon" aria-hidden="true"><i class="fas fa-lightbulb"></i></span>
                     <p>
-                        <span class="lang-en"><strong>I welcome research discussions and collaborations</strong> around multimodal models, generative AI, and medical image analysis.<br><em>If our interests overlap, feel free to contact me at njwangtong AT outlook.com.</em></span>
+                        <span class="lang-en"><strong>I welcome research discussions and collaborations</strong> around multimodal models, generative AI, and <span class="keep">medical image analysis</span>.<br><em>If our interests overlap, feel free to contact me at <span class="keep">njwangtong AT outlook.com</span>.</em></span>
                         <span class="lang-zh"><strong>欢迎围绕多模态模型、生成式 AI 和医学图像分析开展交流与合作。</strong><br><em>如果我们的研究兴趣契合，欢迎通过 njwangtong AT outlook.com 联系我。</em></span>
                     </p>
                 </section>
@@ -2084,16 +2289,16 @@
                         <span class="section-tag"><span class="lang-en">Recent</span><span class="lang-zh">近期</span></span>
                     </div>
                     <ul class="news-list">
-                        <li><span class="news-date">[Dec, 2026]</span> <span class="lang-en"><a href="https://arxiv.org/abs/2511.17074" target="_blank" rel="noopener noreferrer">DiverseVAR</a> has been accepted by ICLR 2027. 🎉🎉🎉</span><span class="lang-zh"><a href="https://arxiv.org/abs/2511.17074" target="_blank" rel="noopener noreferrer">DiverseVAR</a> 被 ICLR 2027 接收。🎉🎉🎉</span></li>
-                        <li><span class="news-date">[Nov, 2026]</span> <span class="lang-en"><a href="https://arxiv.org/abs/2611.30568" target="_blank" rel="noopener noreferrer">STREAM</a> is available on arXiv.</span><span class="lang-zh"><a href="https://arxiv.org/abs/2611.30568" target="_blank" rel="noopener noreferrer">STREAM</a> 已发布在 arXiv。</span></li>
-                        <li><span class="news-date">[Sep, 2026]</span> <span class="lang-en"><a href="https://arxiv.org/abs/2609.19966" target="_blank" rel="noopener noreferrer">LAMP</a> is available on arXiv.</span><span class="lang-zh"><a href="https://arxiv.org/abs/2609.19966" target="_blank" rel="noopener noreferrer">LAMP</a> 已发布在 arXiv。</span></li>
-                        <li><span class="news-date">[Jun, 2026]</span> <span class="lang-en"><a href="https://arxiv.org/abs/2606.20161" target="_blank" rel="noopener noreferrer">ARTEMIS</a> is available on arXiv.</span><span class="lang-zh"><a href="https://arxiv.org/abs/2606.20161" target="_blank" rel="noopener noreferrer">ARTEMIS</a> 已发布在 arXiv。</span></li>
-                        <li><span class="news-date">[Jun, 2026]</span> <span class="lang-en">Two papers have been accepted by MICCAI 2026. 🎉🎉🎉</span><span class="lang-zh">两篇论文被 MICCAI 2026 接收。🎉🎉🎉</span></li>
-                        <li><span class="news-date">[May, 2026]</span> <span class="lang-en"><a href="https://arxiv.org/abs/2602.22821" target="_blank" rel="noopener noreferrer">CMSA-Net</a> has been accepted by MICCAI 2026. 🎉🎉🎉</span><span class="lang-zh"><a href="https://arxiv.org/abs/2602.22821" target="_blank" rel="noopener noreferrer">CMSA-Net</a> 被 MICCAI 2026 接收。🎉🎉🎉</span></li>
-                        <li><span class="news-date">[Feb, 2026]</span> <span class="lang-en"><a href="https://arxiv.org/abs/2602.22821" target="_blank" rel="noopener noreferrer">CMSA-Net</a> is available on arXiv.</span><span class="lang-zh"><a href="https://arxiv.org/abs/2602.22821" target="_blank" rel="noopener noreferrer">CMSA-Net</a> 已发布在 arXiv。</span></li>
-                        <li><span class="news-date">[Nov, 2025]</span> <span class="lang-en"><a href="https://arxiv.org/abs/2508.04418" target="_blank" rel="noopener noreferrer">TGS-Agent</a> has been accepted by AAAI 2026. 🎉🎉🎉</span><span class="lang-zh"><a href="https://arxiv.org/abs/2508.04418" target="_blank" rel="noopener noreferrer">TGS-Agent</a> 被 AAAI 2026 接收。🎉🎉🎉</span></li>
-                        <li><span class="news-date">[Nov, 2025]</span> <span class="lang-en"><a href="https://arxiv.org/abs/2511.17074" target="_blank" rel="noopener noreferrer">DiverseVAR</a> is available on arXiv.</span><span class="lang-zh"><a href="https://arxiv.org/abs/2511.17074" target="_blank" rel="noopener noreferrer">DiverseVAR</a> 已发布在 arXiv。</span></li>
-                        <li><span class="news-date">[Aug, 2025]</span> <span class="lang-en"><a href="https://arxiv.org/abs/2508.04424" target="_blank" rel="noopener noreferrer">Composed Object Retrieval</a> is available on arXiv.</span><span class="lang-zh"><a href="https://arxiv.org/abs/2508.04424" target="_blank" rel="noopener noreferrer">Composed Object Retrieval</a> 已发布在 arXiv。</span></li>
+                        <li><span class="news-date">[Dec, 2026]</span> <span class="lang-en"><a href="https://arxiv.org/abs/2511.17074" target="_blank" rel="noopener noreferrer">DiverseVAR</a> has been accepted by <span class="keep">ICLR 2027. 🎉🎉🎉</span></span><span class="lang-zh"><a href="https://arxiv.org/abs/2511.17074" target="_blank" rel="noopener noreferrer">DiverseVAR</a> 被 <span class="keep">ICLR 2027</span> 接收。🎉🎉🎉</span></li>
+                        <li><span class="news-date">[Nov, 2026]</span> <span class="lang-en"><a href="https://arxiv.org/abs/2611.30568" target="_blank" rel="noopener noreferrer">STREAM</a> is available on <span class="keep">arXiv.</span></span><span class="lang-zh"><a href="https://arxiv.org/abs/2611.30568" target="_blank" rel="noopener noreferrer">STREAM</a> 已发布在 <span class="keep">arXiv。</span></span></li>
+                        <li><span class="news-date">[Sep, 2026]</span> <span class="lang-en"><a href="https://arxiv.org/abs/2609.19966" target="_blank" rel="noopener noreferrer">LAMP</a> is available on <span class="keep">arXiv.</span></span><span class="lang-zh"><a href="https://arxiv.org/abs/2609.19966" target="_blank" rel="noopener noreferrer">LAMP</a> 已发布在 <span class="keep">arXiv。</span></span></li>
+                        <li><span class="news-date">[Jun, 2026]</span> <span class="lang-en"><a href="https://arxiv.org/abs/2606.20161" target="_blank" rel="noopener noreferrer">ARTEMIS</a> is available on <span class="keep">arXiv.</span></span><span class="lang-zh"><a href="https://arxiv.org/abs/2606.20161" target="_blank" rel="noopener noreferrer">ARTEMIS</a> 已发布在 <span class="keep">arXiv。</span></span></li>
+                        <li><span class="news-date">[Jun, 2026]</span> <span class="lang-en">Two papers have been accepted by <span class="keep">MICCAI 2026. 🎉🎉🎉</span></span><span class="lang-zh">两篇论文被 <span class="keep">MICCAI 2026</span> 接收。🎉🎉🎉</span></li>
+                        <li><span class="news-date">[May, 2026]</span> <span class="lang-en"><a href="https://arxiv.org/abs/2602.22821" target="_blank" rel="noopener noreferrer">CMSA-Net</a> has been accepted by <span class="keep">MICCAI 2026. 🎉🎉🎉</span></span><span class="lang-zh"><a href="https://arxiv.org/abs/2602.22821" target="_blank" rel="noopener noreferrer">CMSA-Net</a> 被 <span class="keep">MICCAI 2026</span> 接收。🎉🎉🎉</span></li>
+                        <li><span class="news-date">[Feb, 2026]</span> <span class="lang-en"><a href="https://arxiv.org/abs/2602.22821" target="_blank" rel="noopener noreferrer">CMSA-Net</a> is available on <span class="keep">arXiv.</span></span><span class="lang-zh"><a href="https://arxiv.org/abs/2602.22821" target="_blank" rel="noopener noreferrer">CMSA-Net</a> 已发布在 <span class="keep">arXiv。</span></span></li>
+                        <li><span class="news-date">[Nov, 2025]</span> <span class="lang-en"><a href="https://arxiv.org/abs/2508.04418" target="_blank" rel="noopener noreferrer">TGS-Agent</a> has been accepted by <span class="keep">AAAI 2026. 🎉🎉🎉</span></span><span class="lang-zh"><a href="https://arxiv.org/abs/2508.04418" target="_blank" rel="noopener noreferrer">TGS-Agent</a> 被 <span class="keep">AAAI 2026</span> 接收。🎉🎉🎉</span></li>
+                        <li><span class="news-date">[Nov, 2025]</span> <span class="lang-en"><a href="https://arxiv.org/abs/2511.17074" target="_blank" rel="noopener noreferrer">DiverseVAR</a> is available on <span class="keep">arXiv.</span></span><span class="lang-zh"><a href="https://arxiv.org/abs/2511.17074" target="_blank" rel="noopener noreferrer">DiverseVAR</a> 已发布在 <span class="keep">arXiv。</span></span></li>
+                        <li><span class="news-date">[Aug, 2025]</span> <span class="lang-en"><a href="https://arxiv.org/abs/2508.04424" target="_blank" rel="noopener noreferrer">Composed Object Retrieval</a> is available on <span class="keep">arXiv.</span></span><span class="lang-zh"><a href="https://arxiv.org/abs/2508.04424" target="_blank" rel="noopener noreferrer">Composed Object Retrieval</a> 已发布在 <span class="keep">arXiv。</span></span></li>
                     </ul>
                 </section>
 
@@ -2105,24 +2310,24 @@
                     <div class="experience-list">
                         <article class="experience-card">
                             <div class="logo-frame">
-                                <img src="./files/mbzuai_logo.png" alt="MBZUAI logo">
-                            </div>
-                            <div class="experience-content">
-                                <h3>Mohamed bin Zayed University of Artificial Intelligence</h3>
-                                <p class="role"><span class="lang-en">Visiting Student | 2024 - 2026</span><span class="lang-zh">访问学生 | 2024年-2026年</span></p>
-                                <p><span class="lang-en">Mentors:</span><span class="lang-zh">合作导师：</span> <a href="https://sites.google.com/view/fahadkhans" target="_blank" rel="noopener noreferrer">Prof. Fahad Shahbaz Khan</a>, <a href="https://salman-h-khan.github.io/" target="_blank" rel="noopener noreferrer">Prof. Salman Khan</a>, <a href="https://sites.google.com/site/liunian228/" target="_blank" rel="noopener noreferrer">Dr. Nian Liu</a> <span class="lang-en">and</span><span class="lang-zh">和</span> <a href="https://ytongxie.github.io/" target="_blank" rel="noopener noreferrer">Dr. Yutong Xie</a></p>
-                                <p><span class="lang-en">Research focus: Multimodal Models, Generative Model, Medical Image Analysis</span><span class="lang-zh">研究重点：多模态模型、生成模型、医学图像分析</span></p>
-                            </div>
-                        </article>
-                        <article class="experience-card">
-                            <div class="logo-frame">
                                 <img src="./files/seu_logo.png" alt="Southeast University logo">
                             </div>
                             <div class="experience-content">
                                 <h3>Southeast University</h3>
                                 <p class="role"><span class="lang-en">Ph.D. Student | 2022 - Present</span><span class="lang-zh">博士研究生 | 2022年至今</span></p>
                                 <p><span class="lang-en">Ph.D. Advisor:</span><span class="lang-zh">博士生导师：</span> <a href="https://cs.seu.edu.cn/gyyang/main.htm" target="_blank" rel="noopener noreferrer">Prof. Guanyu Yang</a></p>
-                                <p><span class="lang-en">Research focus: Computer Vision, Medical Image Analysis</span><span class="lang-zh">研究重点：计算机视觉、医学图像分析</span></p>
+                                <p><span class="lang-en">Research focus: Computer Vision, <span class="keep">Medical Image Analysis</span></span><span class="lang-zh">研究重点：计算机视觉、<span class="keep">医学图像分析</span></span></p>
+                            </div>
+                        </article>
+                        <article class="experience-card">
+                            <div class="logo-frame">
+                                <img src="./files/mbzuai_logo.png" alt="MBZUAI logo">
+                            </div>
+                            <div class="experience-content">
+                                <h3>Mohamed bin Zayed University of Artificial Intelligence</h3>
+                                <p class="role"><span class="lang-en">Visiting Student | 2024 - 2026</span><span class="lang-zh">访问学生 | 2024年-2026年</span></p>
+                                <p><span class="lang-en">Mentors:</span><span class="lang-zh">合作导师：</span> <a class="keep" href="https://sites.google.com/view/fahadkhans" target="_blank" rel="noopener noreferrer">Prof. Fahad Shahbaz Khan</a>, <a class="keep" href="https://salman-h-khan.github.io/" target="_blank" rel="noopener noreferrer">Prof. Salman Khan</a>, <a class="keep" href="https://sites.google.com/site/liunian228/" target="_blank" rel="noopener noreferrer">Dr. Nian Liu</a> <span class="lang-en">and</span><span class="lang-zh">和</span> <a class="keep" href="https://ytongxie.github.io/" target="_blank" rel="noopener noreferrer">Dr. Yutong Xie</a></p>
+                                <p><span class="lang-en">Research focus: Multimodal Models, <span class="keep">Generative Model</span>, <span class="keep">Medical Image Analysis</span></span><span class="lang-zh">研究重点：多模态模型、<span class="keep">生成模型</span>、<span class="keep">医学图像分析</span></span></p>
                             </div>
                         </article>
                     </div>
@@ -2138,8 +2343,8 @@
                         <h3 class="pub-heading"><span class="lang-en">Preprint Papers</span><span class="lang-zh">预印本论文</span></h3>
                         <div class="publication-list">
                             <article id="stream" class="publication-card">
-                                <h4 class="publication-title"><span class="lang-en">Reliable Recursive Memory for Causal Multi-scale Video Polyp Segmentation</span><span class="lang-zh">面向因果多尺度视频息肉分割的可靠递归记忆</span></h4>
-                                <p class="publication-authors"><span class="me">Tong Wang</span>, Wenbo Peng, Yaolei Qi, Yuting He, Yutong Xie, Guanyu Yang.</p>
+                                <h4 class="publication-title"><span class="lang-en">Reliable Recursive Memory for Causal <span class="keep">Multi-scale</span> <span class="keep">Video Polyp Segmentation</span></span><span class="lang-zh">面向因果多尺度视频息肉分割的<span class="keep">可靠递归记忆</span></span></h4>
+                                <p class="publication-authors"><span class="keep me">Tong Wang</span>, <span class="keep">Wenbo Peng</span>, <span class="keep">Yaolei Qi</span>, <span class="keep">Yuting He</span>, <span class="keep">Yutong Xie</span>, <span class="keep">Guanyu Yang</span>.</p>
                                 <p class="publication-info">arXiv preprint arXiv:2611.30568</p>
                                 <div class="publication-actions">
                                     <span class="venue-badge">Preprint 2026</span>
@@ -2150,8 +2355,8 @@
                             </article>
 
                             <article id="lamp" class="publication-card">
-                                <h4 class="publication-title"><span class="lang-en">Beyond the Foreground: FOV-Aware Polyp Image Synthesis via Lesion-Guided Adaptive Mucosal Context Propagation</span><span class="lang-zh">超越前景：通过病灶引导的自适应黏膜上下文传播实现视野感知的息肉图像合成</span></h4>
-                                <p class="publication-authors"><span class="me">Tong Wang</span>, Yuting He, Bin Ren, Yutong Xie, Guanyu Yang.</p>
+                                <h4 class="publication-title"><span class="lang-en">Beyond the Foreground: <span class="keep">FOV-Aware</span> Polyp Image Synthesis via <span class="keep">Lesion-Guided</span> Adaptive Mucosal <span class="keep">Context Propagation</span></span><span class="lang-zh">超越前景：基于病灶引导自适应黏膜上下文传播的视野感知息肉图像合成</span></h4>
+                                <p class="publication-authors"><span class="keep me">Tong Wang</span>, <span class="keep">Yuting He</span>, <span class="keep">Bin Ren</span>, <span class="keep">Yutong Xie</span>, <span class="keep">Guanyu Yang</span>.</p>
                                 <p class="publication-info">arXiv preprint arXiv:2609.19966</p>
                                 <div class="publication-actions">
                                     <span class="venue-badge">Preprint 2026</span>
@@ -2162,8 +2367,8 @@
                             </article>
 
                             <article class="publication-card">
-                                <h4 class="publication-title"><span class="lang-en">ARTEMIS: Agent-guided Reliability-aware Temporal Mask Evolution for Imperfectly Supervised Video Polyp Segmentation</span><span class="lang-zh">ARTEMIS：面向不完美监督视频息肉分割的智能体引导可靠性感知时序掩码演化</span></h4>
-                                <p class="publication-authors"><span class="me">Tong Wang</span>, Siwen Wang, Yaolei Qi, Jinxing Zhou, Yuting He, Guanyu Yang, Yutong Xie.</p>
+                                <h4 class="publication-title"><span class="lang-en">ARTEMIS: Agent-guided <span class="keep">Reliability-aware</span> Temporal Mask Evolution for Imperfectly Supervised <span class="keep">Video Polyp Segmentation</span></span><span class="lang-zh">ARTEMIS：面向不完全监督视频息肉分割的智能体引导可靠性感知时序掩码演化</span></h4>
+                                <p class="publication-authors"><span class="keep me">Tong Wang</span>, <span class="keep">Siwen Wang</span>, <span class="keep">Yaolei Qi</span>, <span class="keep">Jinxing Zhou</span>, <span class="keep">Yuting He</span>, <span class="keep">Guanyu Yang</span>, <span class="keep">Yutong Xie</span>.</p>
                                 <p class="publication-info">arXiv preprint arXiv:2606.20161</p>
                                 <div class="publication-actions">
                                     <span class="venue-badge">Preprint 2026</span>
@@ -2174,8 +2379,8 @@
                             </article>
 
                             <article class="publication-card">
-                                <h4 class="publication-title"><span class="lang-en">Composed Object Retrieval: Object-level Retrieval via Composed Expressions</span><span class="lang-zh">组合对象检索：通过组合表达实现对象级检索</span></h4>
-                                <p class="publication-authors"><span class="me">Tong Wang</span>, Guanyu Yang, Nian Liu, Zongyan Han, Jinxing Zhou, Salman Khan, Fahad Shahbaz Khan.</p>
+                                <h4 class="publication-title"><span class="lang-en">Composed Object Retrieval: <span class="keep">Object-level</span> Retrieval via <span class="keep">Composed Expressions</span></span><span class="lang-zh">组合目标检索：基于组合表达的目标级检索</span></h4>
+                                <p class="publication-authors"><span class="keep me">Tong Wang</span>, <span class="keep">Guanyu Yang</span>, <span class="keep">Nian Liu</span>, <span class="keep">Zongyan Han</span>, <span class="keep">Jinxing Zhou</span>, <span class="keep">Salman Khan</span>, <span class="keep">Fahad Shahbaz Khan</span>.</p>
                                 <p class="publication-info">arXiv preprint arXiv:2508.04424</p>
                                 <div class="publication-actions">
                                     <span class="venue-badge">Preprint 2025</span>
@@ -2186,8 +2391,8 @@
                             </article>
 
                             <article class="publication-card">
-                                <h4 class="publication-title"><span class="lang-en">OpenSeg-R: Improving Open-Vocabulary Segmentation via Step-by-Step Visual Reasoning</span><span class="lang-zh">OpenSeg-R：通过逐步视觉推理改进开放词汇分割</span></h4>
-                                <p class="publication-authors">Zongyan Han, Jiale Cao, Shuo Chen, <span class="me">Tong Wang</span>, Jorma Laaksonen, Rao Muhammad Anwer.</p>
+                                <h4 class="publication-title"><span class="lang-en">OpenSeg-R: Improving Open-Vocabulary Segmentation via <span class="keep">Step-by-Step Visual Reasoning</span></span><span class="lang-zh">OpenSeg-R：通过逐步视觉推理改进开放词汇分割</span></h4>
+                                <p class="publication-authors"><span class="keep">Zongyan Han</span>, <span class="keep">Jiale Cao</span>, <span class="keep">Shuo Chen</span>, <span class="keep me">Tong Wang</span>, <span class="keep">Jorma Laaksonen</span>, <span class="keep">Rao Muhammad Anwer</span>.</p>
                                 <p class="publication-info">arXiv preprint arXiv:2505.16974</p>
                                 <div class="publication-actions">
                                     <span class="venue-badge">Preprint 2025</span>
@@ -2202,8 +2407,8 @@
                         <h3 class="pub-heading"><span class="lang-en">Conference Papers</span><span class="lang-zh">会议论文</span></h3>
                         <div class="publication-list">
                             <article class="publication-card">
-                                <h4 class="publication-title"><span class="lang-en">Hidden in Plain Sight: Recovering Latent Generative Diversity in Visual Autoregressive Models</span><span class="lang-zh">明处隐藏：恢复视觉自回归模型中潜在的生成多样性</span></h4>
-                                <p class="publication-authors"><span class="me">Tong Wang</span>, Senmao Li, Guanyu Yang, Nian Liu, Kai Wang, Yaxing Wang, Abdelrahman M Shaker, Salman Khan, Fahad Shahbaz Khan.</p>
+                                <h4 class="publication-title"><span class="lang-en">Hidden in Plain Sight: Recovering Latent Generative Diversity in Visual <span class="keep">Autoregressive Models</span></span><span class="lang-zh">藏于眼前：恢复视觉自回归模型中潜在的生成多样性</span></h4>
+                                <p class="publication-authors"><span class="keep me">Tong Wang</span>, <span class="keep">Senmao Li</span>, <span class="keep">Guanyu Yang</span>, <span class="keep">Nian Liu</span>, <span class="keep">Kai Wang</span>, <span class="keep">Yaxing Wang</span>, <span class="keep">Abdelrahman M Shaker</span>, <span class="keep">Salman Khan</span>, <span class="keep">Fahad Shahbaz Khan</span>.</p>
                                 <p class="publication-info">International Conference on Learning Representations – ICLR 2027</p>
                                 <div class="publication-actions">
                                     <span class="venue-badge">ICLR 2027</span>
@@ -2215,8 +2420,8 @@
                             </article>
 
                             <article class="publication-card">
-                                <h4 class="publication-title"><span class="lang-en">A Flexible Structure-Guided Feature Aggregation Paradigm for Efficient Vascular Representation</span><span class="lang-zh">面向高效血管表征的灵活结构引导特征聚合范式</span></h4>
-                                <p class="publication-authors">Yaolei Qi, Wenbo Peng, <span class="me">Tong Wang</span>, Chenwei Xu, Yuan Zhang, Guanyu Yang.</p>
+                                <h4 class="publication-title"><span class="lang-en">A Flexible <span class="keep">Structure-Guided</span> Feature Aggregation Paradigm for Efficient <span class="keep">Vascular Representation</span></span><span class="lang-zh">面向高效血管表征的灵活结构引导特征聚合范式</span></h4>
+                                <p class="publication-authors"><span class="keep">Yaolei Qi</span>, <span class="keep">Wenbo Peng</span>, <span class="keep me">Tong Wang</span>, <span class="keep">Chenwei Xu</span>, <span class="keep">Yuan Zhang</span>, <span class="keep">Guanyu Yang</span>.</p>
                                 <p class="publication-info">Medical Image Computing and Computer Assisted Intervention – MICCAI 2026</p>
                                 <div class="publication-actions">
                                     <span class="venue-badge">MICCAI 2026</span>
@@ -2225,8 +2430,8 @@
                             </article>
 
                             <article class="publication-card">
-                                <h4 class="publication-title"><span class="lang-en">CMSA-Net: Causal Multi-scale Aggregation with Adaptive Multi-source Reference for Video Polyp Segmentation</span><span class="lang-zh">CMSA-Net：用于视频息肉分割的因果多尺度聚合与自适应多源参考</span></h4>
-                                <p class="publication-authors"><span class="me">Tong Wang</span>, Yaolei Qi, Siwen Wang, Imran Razzak, Guanyu Yang, Yutong Xie.</p>
+                                <h4 class="publication-title"><span class="lang-en">CMSA-Net: Causal <span class="keep">Multi-scale</span> Aggregation with Adaptive <span class="keep">Multi-source</span> Reference for <span class="keep">Video Polyp Segmentation</span></span><span class="lang-zh">CMSA-Net：面向视频息肉分割的因果多尺度聚合与自适应多源参考</span></h4>
+                                <p class="publication-authors"><span class="keep me">Tong Wang</span>, <span class="keep">Yaolei Qi</span>, <span class="keep">Siwen Wang</span>, <span class="keep">Imran Razzak</span>, <span class="keep">Guanyu Yang</span>, <span class="keep">Yutong Xie</span>.</p>
                                 <p class="publication-info">Medical Image Computing and Computer Assisted Intervention – MICCAI 2026</p>
                                 <div class="publication-actions">
                                     <span class="venue-badge">MICCAI 2026</span>
@@ -2241,8 +2446,8 @@
                             </article>
 
                             <article class="publication-card">
-                                <h4 class="publication-title"><span class="lang-en">Think Before You Segment: An Object-aware Reasoning Agent for Referring Audio-Visual Segmentation</span><span class="lang-zh">先思考再分割：用于指代音视频分割的对象感知推理智能体</span></h4>
-                                <p class="publication-authors">Jinxing Zhou, Yanghao Zhou, Mingfei Han, <span class="me">Tong Wang</span>, Xiaojun Chang, Hisham Cholakkal, Rao Muhammad Anwer.</p>
+                                <h4 class="publication-title"><span class="lang-en">Think Before You Segment: An <span class="keep">Object-aware</span> Reasoning Agent for Referring <span class="keep">Audio-Visual Segmentation</span></span><span class="lang-zh">先思考再分割：用于指代音视频分割的对象感知推理智能体</span></h4>
+                                <p class="publication-authors"><span class="keep">Jinxing Zhou</span>, <span class="keep">Yanghao Zhou</span>, <span class="keep">Mingfei Han</span>, <span class="keep me">Tong Wang</span>, <span class="keep">Xiaojun Chang</span>, <span class="keep">Hisham Cholakkal</span>, <span class="keep">Rao Muhammad Anwer</span>.</p>
                                 <p class="publication-info">AAAI Conference on Artificial Intelligence – AAAI 2026</p>
                                 <div class="publication-actions">
                                     <span class="venue-badge">AAAI 2026</span>
@@ -2253,8 +2458,8 @@
                             </article>
 
                             <article class="publication-card">
-                                <h4 class="publication-title"><span class="lang-en">Energy-induced Explicit Quantification for Multi-modality MRI Fusion</span><span class="lang-zh">面向多模态 MRI 融合的能量诱导显式量化</span></h4>
-                                <p class="publication-authors">Xiaoming Qi, Yuan Zhang, <span class="me">Tong Wang</span>, Guanyu Yang, Yueming Jin, Shuo Li.</p>
+                                <h4 class="publication-title"><span class="lang-en">Energy-induced Explicit Quantification for <span class="keep">Multi-modality</span> <span class="keep">MRI Fusion</span></span><span class="lang-zh">面向多模态 MRI 融合的能量诱导显式量化</span></h4>
+                                <p class="publication-authors"><span class="keep">Xiaoming Qi</span>, <span class="keep">Yuan Zhang</span>, <span class="keep me">Tong Wang</span>, <span class="keep">Guanyu Yang</span>, <span class="keep">Yueming Jin</span>, <span class="keep">Shuo Li</span>.</p>
                                 <p class="publication-info">European Conference on Computer Vision</p>
                                 <div class="publication-actions">
                                     <span class="venue-badge">ECCV 2024</span>
@@ -2269,8 +2474,8 @@
                         <h3 class="pub-heading"><span class="lang-en">Journal Papers</span><span class="lang-zh">期刊论文</span></h3>
                         <div class="publication-list">
                             <article class="publication-card">
-                                <h4 class="publication-title"><span class="lang-en">Polyp Segmentation via Semantic Enhanced Perceptual Network</span><span class="lang-zh">基于语义增强感知网络的息肉分割</span></h4>
-                                <p class="publication-authors"><span class="me">Tong Wang</span>, Xiaoming Qi, Guanyu Yang.</p>
+                                <h4 class="publication-title"><span class="lang-en">Polyp Segmentation via Semantic Enhanced <span class="keep">Perceptual Network</span></span><span class="lang-zh">基于语义增强感知网络的息肉分割</span></h4>
+                                <p class="publication-authors"><span class="keep me">Tong Wang</span>, <span class="keep">Xiaoming Qi</span>, <span class="keep">Guanyu Yang</span>.</p>
                                 <p class="publication-info">IEEE Transactions on Circuits and Systems for Video Technology</p>
                                 <div class="publication-actions">
                                     <span class="venue-badge">IEEE TCSVT 2024</span>
@@ -2281,8 +2486,8 @@
                             </article>
 
                             <article class="publication-card">
-                                <h4 class="publication-title"><span class="lang-en">Neighborhood Contrastive Representation Learning for Attributed Graph Clustering</span><span class="lang-zh">面向属性图聚类的邻域对比表示学习</span></h4>
-                                <p class="publication-authors"><span class="me">Tong Wang</span>, Junhua Wu, Yaolei Qi, Xiaoming Qi, Juwei Guan, Yuan Zhang, Guanyu Yang.</p>
+                                <h4 class="publication-title"><span class="lang-en">Neighborhood Contrastive Representation Learning for Attributed <span class="keep">Graph Clustering</span></span><span class="lang-zh">面向属性图聚类的邻域对比表示学习</span></h4>
+                                <p class="publication-authors"><span class="keep me">Tong Wang</span>, <span class="keep">Junhua Wu</span>, <span class="keep">Yaolei Qi</span>, <span class="keep">Xiaoming Qi</span>, <span class="keep">Juwei Guan</span>, <span class="keep">Yuan Zhang</span>, <span class="keep">Guanyu Yang</span>.</p>
                                 <p class="publication-info">Neurocomputing</p>
                                 <div class="publication-actions">
                                     <span class="venue-badge">NeuroCom 2023</span>
@@ -2292,8 +2497,8 @@
                             </article>
 
                             <article class="publication-card">
-                                <h4 class="publication-title"><span class="lang-en">Multi-scale Graph Attention Subspace Clustering Network</span><span class="lang-zh">多尺度图注意力子空间聚类网络</span></h4>
-                                <p class="publication-authors"><span class="me">Tong Wang</span>, Junhua Wu, Zhenquan Zhang, Wen Zhou, Guang Chen, Shasha Liu.</p>
+                                <h4 class="publication-title"><span class="lang-en"><span class="keep">Multi-scale</span> Graph Attention Subspace <span class="keep">Clustering Network</span></span><span class="lang-zh">多尺度图注意力子空间聚类网络</span></h4>
+                                <p class="publication-authors"><span class="keep me">Tong Wang</span>, <span class="keep">Junhua Wu</span>, <span class="keep">Zhenquan Zhang</span>, <span class="keep">Wen Zhou</span>, <span class="keep">Guang Chen</span>, <span class="keep">Shasha Liu</span>.</p>
                                 <p class="publication-info">Neurocomputing</p>
                                 <div class="publication-actions">
                                     <span class="venue-badge">NeuroCom 2021</span>
@@ -2330,6 +2535,7 @@
                             <h3><span class="lang-en">Journal Reviewer</span><span class="lang-zh">期刊审稿人</span></h3>
                             <ul class="simple-list">
                                 <li>IEEE Transactions on Circuits and Systems for Video Technology (IEEE TCSVT)</li>
+                                <li>ACM Transactions on Multimedia Computing, Communications, and Applications (ACM TOMM)</li>
                                 <li>Neurocomputing</li>
                                 <li>Knowledge-Based Systems</li>
                             </ul>
