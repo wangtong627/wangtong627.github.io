@@ -2172,6 +2172,29 @@
                 justify-content: start;
             }
         }
+
+        .news-list.is-scrollable {
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding-right: 0.45rem;
+            scrollbar-width: thin;
+            scrollbar-color: color-mix(in srgb, var(--accent) 55%, transparent) transparent;
+        }
+
+        .news-list.is-scrollable::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .news-list.is-scrollable::-webkit-scrollbar-thumb {
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--accent) 55%, transparent);
+        }
+
+        .news-list.is-scrollable:focus-visible {
+            outline: 3px solid color-mix(in srgb, var(--accent) 72%, #fff);
+            outline-offset: 3px;
+        }
     </style>
 </head>
 <body>
@@ -2288,7 +2311,7 @@
                         <h2 class="section-title"><i class="fas fa-bullhorn" aria-hidden="true"></i><span class="lang-en">News</span><span class="lang-zh">最新动态</span></h2>
                         <span class="section-tag"><span class="lang-en">Recent</span><span class="lang-zh">近期</span></span>
                     </div>
-                    <ul class="news-list">
+                    <ul class="news-list" tabindex="0" aria-label="News list">
                         <li><span class="news-date">[Dec, 2026]</span> <span class="lang-en"><a href="https://arxiv.org/abs/2511.17074" target="_blank" rel="noopener noreferrer">DiverseVAR</a> has been accepted by <span class="keep">ICLR 2027. 🎉🎉🎉</span></span><span class="lang-zh"><a href="https://arxiv.org/abs/2511.17074" target="_blank" rel="noopener noreferrer">DiverseVAR</a> 被 <span class="keep">ICLR 2027</span> 接收。🎉🎉🎉</span></li>
                         <li><span class="news-date">[Nov, 2026]</span> <span class="lang-en"><a href="https://arxiv.org/abs/2611.30568" target="_blank" rel="noopener noreferrer">STREAM</a> is available on <span class="keep">arXiv.</span></span><span class="lang-zh"><a href="https://arxiv.org/abs/2611.30568" target="_blank" rel="noopener noreferrer">STREAM</a> 已发布在 <span class="keep">arXiv。</span></span></li>
                         <li><span class="news-date">[Sep, 2026]</span> <span class="lang-en"><a href="https://arxiv.org/abs/2609.19966" target="_blank" rel="noopener noreferrer">LAMP</a> is available on <span class="keep">arXiv.</span></span><span class="lang-zh"><a href="https://arxiv.org/abs/2609.19966" target="_blank" rel="noopener noreferrer">LAMP</a> 已发布在 <span class="keep">arXiv。</span></span></li>
@@ -2602,6 +2625,21 @@
                 updateThemeControl();
                 updateAccentControl();
                 updateMenuControl();
+                fitNewsList();
+            }
+
+            function fitNewsList() {
+                var list = document.querySelector('.news-list');
+                if (!list) return;
+                var items = list.querySelectorAll('li');
+                list.classList.remove('is-scrollable');
+                list.style.maxHeight = '';
+                if (items.length <= 5) return;
+                var top = items[0].offsetTop;
+                var bottom = items[4].offsetTop + items[4].offsetHeight;
+                list.style.maxHeight = Math.ceil(bottom - top) + 'px';
+                list.classList.add('is-scrollable');
+                list.setAttribute('aria-label', currentLocale() === 'zh' ? '最新动态列表，可滚动查看更多' : 'News list, scroll to see more');
             }
 
             function updateThemeControl() {
@@ -2725,10 +2763,14 @@
             window.addEventListener('scroll', updateActiveNav, { passive: true });
             window.addEventListener('resize', function () {
                 updateActiveNav();
+                fitNewsList();
                 if (window.innerWidth > 900) setMenu(false);
             });
             applyLocale(currentLocale());
             updateActiveNav();
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(fitNewsList);
+            }
         })();
     </script>
 </body>
